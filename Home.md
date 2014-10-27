@@ -1,0 +1,1 @@
+This wiki is about PHP configuration hardening and possible attacks.
