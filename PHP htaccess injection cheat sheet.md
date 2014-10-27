@@ -79,7 +79,7 @@ index.phps:
 
     php_value highlight.comment '"><script>alert(1);</script>'
 
-## Example 3b: XSS via hilight_file() color
+## Example 3b: XSS via highlight_file() color
 
 index.php:
 
